@@ -3,47 +3,226 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Máy Tính Tuổi</title>
+<title>Gửi Tú My</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Cormorant+Garamond:wght@600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
+:root {
+    /* LINK ẢNH NỀN BẠN CUNG CẤP */
+    --image-url: url('https://i.postimg.cc/ryGQNhPw/IMG-20251219-224704.jpg');
+    
+    --gold-color: #ffd700;
+    --text-color: #f0f0f0;
+    --fade-duration: 2s; 
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(120deg,#89f7fe,#66a6ff);
-  text-align: center;
-  color: #fff;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background: #000;
 }
-.card {
-  background: rgba(255,255,255,0.1);
-  padding: 20px 30px;
-  border-radius: 20px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+/* NỀN ẢNH */
+.background-image {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--image-url) center/cover no-repeat fixed;
+    /* Giữ độ tối để chữ luôn nổi bật trên nền ảnh */
+    filter: brightness(0.6) contrast(1.1);
+    transform: scale(1.0);
+    animation: zoomBg 20s ease-in-out infinite alternate;
+    z-index: 1;
 }
-#result { font-size: 1.5em; margin-top: 20px; }
+@keyframes zoomBg {
+    from { transform: scale(1.0); }
+    to { transform: scale(1.15); }
+}
+
+/* LỚP PHỦ */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.8) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* KHUNG CHỨA NỘI DUNG */
+.container {
+    position: relative;
+    z-index: 10;
+    max-width: 600px;
+    width: 90%;
+    padding: 30px;
+    text-align: center;
+    /* Hiệu ứng kính mờ */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--fade-duration) ease-in-out, transform var(--fade-duration) ease-out;
+}
+
+.container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Typography */
+.title-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5em;
+    color: var(--gold-color);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 5px;
+    text-shadow: 0 0 15px rgba(255,215,0,0.5); 
+}
+
+.date-sub {
+    font-size: 1.1em;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 25px; 
+    border-bottom: 1px solid var(--gold-color);
+    display: inline-block;
+    padding-bottom: 6px; 
+    letter-spacing: 2px;
+}
+
+.message p {
+    font-size: 1.25em; 
+    line-height: 1.6; 
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    font-weight: 300;
+}
+
+.highlight {
+    color: var(--gold-color);
+    font-weight: 600;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15em;
+    font-style: italic;
+    display: block;
+    margin-top: 10px;
+}
+
+.signature {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.2em;
+    color: var(--gold-color);
+    margin-top: 35px; 
+    opacity: 0.9;
+}
+
+/* Hiệu ứng */
+.rose-petal, .gold-dust {
+    position: absolute;
+    pointer-events: none;
+}
+.rose-petal { 
+    background: rgba(255,182,193,0.7); 
+    width: 10px; height: 10px; 
+    border-radius: 50% 0 50% 50%;
+    animation: fall 8s linear infinite; z-index: 5; 
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(110vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+.gold-dust { 
+    background: var(--gold-color); 
+    width: 2px; height: 2px; border-radius: 50%;
+    animation: rise 6s ease-out infinite; z-index: 4; 
+}
+@keyframes rise {
+    0% { transform: translateY(110vh); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    .title-main { font-size: 2.5em; letter-spacing: 3px; }
+    .date-sub { font-size: 0.9em; }
+    .message p { font-size: 1.1em; text-align: justify; }
+    .signature { font-size: 1.8em; }
+}
 </style>
 </head>
 <body>
-<div class="card">
-<h2>Máy Tính Tuổi</h2>
-<input type="date" id="dob" value="1990-01-01">
-<button onclick="calculateAge()">Tính tuổi</button>
-<div id="result"></div>
+
+<div class="background-image"></div>
+<div class="overlay"></div>
+
+<div class="container" id="messageContainer">
+    <!-- TÊN: TÚ MY -->
+    <h1 class="title-main">T Ú &nbsp; M Y</h1>
+    <!-- NGÀY: 20/12 -->
+    <h2 class="date-sub">20/12 - CHÚC MỪNG SINH NHẬT EM</h2>
+
+    <div class="message">
+        <p>Có những mảnh ký ức, dù thời gian trôi đi, vẫn vẹn nguyên như ngày đầu. Ngày sinh nhật này, anh vẫn luôn nhớ và thầm nghĩ về em.</p>
+        
+        <!-- NỘI DUNG MẪU 3 -->
+        <p>Thanh xuân của chúng ta đã gửi lại quá khứ, chỉ mong tương lai em được trọn vẹn.</p>
+        
+        <p><span class="highlight">Chúc em luôn bình yên, và sớm chạm tay vào hạnh phúc mà em hằng mong ước, Em nhé.</span></p>
+    </div>
+
+    <p class="signature">Người đã từng thương.</p>
 </div>
+
 <script>
-function calculateAge(){
-  const dob = new Date(document.getElementById('dob').value);
-  const now = new Date();
-  let ageYears = now.getFullYear() - dob.getFullYear();
-  let ageMonths = now.getMonth() - dob.getMonth();
-  let ageDays = now.getDate() - dob.getDate();
-  if (ageDays < 0) { ageMonths--; ageDays += 30; }
-  if (ageMonths < 0) { ageYears--; ageMonths += 12; }
-  document.getElementById('result').innerHTML = 
-    `Bạn đã ${ageYears} tuổi, ${ageMonths} tháng và ${ageDays} ngày.`;
+const container = document.getElementById('messageContainer');
+const DISPLAY_TIME = 12000; 
+const FADE_TIME = 2000;    
+const IDLE_TIME = 8000;    
+
+function loopMessage() {
+    container.classList.add('visible');
+    setTimeout(() => {
+        container.classList.remove('visible');
+        setTimeout(loopMessage, IDLE_TIME + FADE_TIME);
+    }, DISPLAY_TIME);
 }
+
+function initEffects() {
+    const roseCount = 30;
+    const dustCount = 40;
+    for (let i=0; i<roseCount; i++){
+        const r = document.createElement('div');
+        r.className = 'rose-petal';
+        r.style.left = Math.random()*100+'vw';
+        r.style.animationDelay = Math.random()*5+'s';
+        r.style.animationDuration = (Math.random()*5 + 6)+'s';
+        document.body.appendChild(r);
+    }
+    for (let i=0; i<dustCount; i++){
+        const g = document.createElement('div');
+        g.className = 'gold-dust';
+        g.style.left = Math.random()*100+'vw';
+        g.style.animationDelay = Math.random()*5+'s';
+        g.style.animationDuration = (Math.random()*5 + 10)+'s';
+        document.body.appendChild(g);
+    }
+}
+
+window.onload = () => {
+    initEffects();
+    setTimeout(loopMessage, 500);
+};
 </script>
 </body>
 </html>

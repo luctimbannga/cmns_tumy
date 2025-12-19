@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Máy Tính Tuổi</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg,#89f7fe,#66a6ff);
+  text-align: center;
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+#result { font-size: 1.5em; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Máy Tính Tuổi</h2>
+<input type="date" id="dob" value="1990-01-01">
+<button onclick="calculateAge()">Tính tuổi</button>
+<div id="result"></div>
+</div>
+<script>
+function calculateAge(){
+  const dob = new Date(document.getElementById('dob').value);
+  const now = new Date();
+  let ageYears = now.getFullYear() - dob.getFullYear();
+  let ageMonths = now.getMonth() - dob.getMonth();
+  let ageDays = now.getDate() - dob.getDate();
+  if (ageDays < 0) { ageMonths--; ageDays += 30; }
+  if (ageMonths < 0) { ageYears--; ageMonths += 12; }
+  document.getElementById('result').innerHTML = 
+    `Bạn đã ${ageYears} tuổi, ${ageMonths} tháng và ${ageDays} ngày.`;
+}
+</script>
+</body>
+</html>
